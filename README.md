@@ -23,9 +23,9 @@ Images are held in browser memory for the current page session only. Reloading o
 | Scroll down / up | Next / previous page |
 | On-screen arrows and pause button | Previous / next / pause |
 
-Pages advance every 10 seconds. A manual page change restarts the 10-second timer and resumes autoplay. Rapid inputs are queued and animated one at a time; the slideshow wraps at either end. Controls and the mouse cursor hide after a short idle period. The page counter and timer progress are shown with the controls.
+Pages advance every 10 seconds. A manual page change restarts the 10-second timer and resumes autoplay. Rapid inputs are queued and animated one at a time; the slideshow wraps at either end. Arrow keys and scrolling do not reveal the controls; moving the mouse does. Controls and the mouse cursor hide after a short idle period. Wheel gestures are debounced and use a slightly springy slide transition. The page counter and timer progress are shown with the controls.
 
-For the portrait TV, configure the Mac display orientation in macOS System Settings, connect the TV, open the app on that display, and enter fullscreen. The app uses the actual browser viewport and fits each page without cropping or stretching.
+For the portrait TV, configure the Mac display orientation in macOS System Settings, connect the TV, open the app on that display, and enter fullscreen. The app uses the actual browser viewport, fits each page without cropping or stretching, and uses a white background behind the pages.
 
 ### Optional rotary knob remapping
 

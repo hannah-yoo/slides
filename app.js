@@ -1,7 +1,9 @@
 (() => {
   const DURATION_MS = 10_000;
-  const TRANSITION_FALLBACK_MS = 850;
-  const WHEEL_COOLDOWN_MS = 700;
+  const TRANSITION_FALLBACK_MS = 1_000;
+  const WHEEL_COOLDOWN_MS = 850;
+  const WHEEL_DEBOUNCE_MS = 180;
+  const WHEEL_DELTA_THRESHOLD = 18;
   const HUD_IDLE_MS = 3_000;
   const ACCEPTED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
   const ACCEPTED_EXTENSIONS = /\.(jpe?g|png|webp)$/i;
@@ -48,6 +50,8 @@
     hudTimerId: 0,
     toastTimerId: 0,
     lastWheelAt: -Infinity,
+    wheelTimerId: 0,
+    wheelDeltaY: 0,
     generation: 0,
     cancelTransition: null,
   };
@@ -102,7 +106,7 @@
     state.timerId = window.setTimeout(() => {
       state.timerId = 0;
       state.remainingMs = DURATION_MS;
-      state.queue.push(1);
+      state.queue.push({ direction: 1, wheel: false });
       startPlaybackTimer(DURATION_MS);
       processQueue();
     }, delay);
@@ -136,7 +140,12 @@
       image.className = "slide-image";
       image.alt = state.images[index].name;
       image.draggable = false;
-      image.onload = () => resolve({ layer, image });
+      image.onload = () => {
+        const decoded = typeof image.decode === "function"
+          ? image.decode()
+          : Promise.resolve();
+        decoded.then(() => resolve({ layer, image })).catch(reject);
+      };
       image.onerror = () => reject(new Error(`Could not load "${state.images[index].name}".`));
       image.src = state.images[index].url;
       layer.append(image);
@@ -162,17 +171,18 @@
       });
   }
 
-  function transitionTo(index, direction, generation) {
+  function transitionTo(index, direction, generation, wheel) {
     return makeImageLayer(index).then(({ layer: incoming }) => {
       if (generation !== state.generation) return;
       return new Promise((resolve) => {
         const current = slides.querySelector(".slide-layer");
-        incoming.style.transform = `translateX(${direction > 0 ? "100%" : "-100%"})`;
+        if (wheel) incoming.classList.add("wheel-arrival");
+        incoming.style.transform = `translate3d(${direction > 0 ? "100%" : "-100%"}, 0, 0)`;
         slides.append(incoming);
         void incoming.offsetWidth;
-        incoming.style.transform = "translateX(0)";
+        incoming.style.transform = "translate3d(0, 0, 0)";
         if (current) {
-          current.style.transform = `translateX(${direction > 0 ? "-100%" : "100%"})`;
+          current.style.transform = `translate3d(${direction > 0 ? "-100%" : "100%"}, 0, 0)`;
         }
 
         let finished = false;
@@ -183,6 +193,7 @@
           incoming.removeEventListener("transitionend", onTransitionEnd);
           if (current) current.remove();
           incoming.style.removeProperty("transform");
+          incoming.classList.remove("wheel-arrival");
           if (state.cancelTransition === finish) state.cancelTransition = null;
           resolve();
         };
@@ -202,10 +213,10 @@
     const generation = state.generation;
 
     while (state.queue.length > 0 && generation === state.generation) {
-      const direction = state.queue.shift();
+      const { direction, wheel } = state.queue.shift();
       const nextIndex = (state.index + direction + state.images.length) % state.images.length;
       try {
-        await transitionTo(nextIndex, direction, generation);
+        await transitionTo(nextIndex, direction, generation, wheel);
         if (generation !== state.generation) return;
         state.index = nextIndex;
         updateCounter();
@@ -222,20 +233,20 @@
     }
   }
 
-  function changeSlide(direction) {
+  function changeSlide(direction, { revealControls = true, wheel = false } = {}) {
     if (!state.ready) return;
-    showHud();
+    if (revealControls) showHud();
     state.playing = true;
     resetPlaybackTimer();
     updatePlaybackControls();
-    state.queue.push(direction);
+    state.queue.push({ direction, wheel });
     startPlaybackTimer(DURATION_MS);
     processQueue();
   }
 
-  function togglePlayback() {
+  function togglePlayback(revealControls = true) {
     if (!state.ready) return;
-    showHud();
+    if (revealControls) showHud();
     if (state.playing) {
       if (state.timerId) {
         state.remainingMs = Math.max(0, state.deadline - performance.now());
@@ -266,6 +277,10 @@
     const generation = state.generation;
     state.cancelTransition?.();
     state.cancelTransition = null;
+    window.clearTimeout(state.wheelTimerId);
+    state.wheelTimerId = 0;
+    state.wheelDeltaY = 0;
+    state.lastWheelAt = -Infinity;
     state.images.forEach((image) => {
       if (image.owned) URL.revokeObjectURL(image.url);
     });
@@ -352,8 +367,8 @@
     }
   }
 
-  async function toggleFullscreen() {
-    showHud();
+  async function toggleFullscreen(revealControls = true) {
+    if (revealControls) showHud();
     try {
       if (document.fullscreenElement) {
         await document.exitFullscreen();
@@ -412,21 +427,27 @@
     if (["ArrowLeft", "ArrowRight", " "].includes(event.key)) {
       event.preventDefault();
     }
-    showHud();
-    if (event.key === "ArrowLeft") changeSlide(-1);
-    if (event.key === "ArrowRight") changeSlide(1);
-    if (event.key === " ") togglePlayback();
-    if (event.key.toLowerCase() === "f" && !event.repeat) toggleFullscreen();
+    if (event.key === "ArrowLeft") changeSlide(-1, { revealControls: false });
+    if (event.key === "ArrowRight") changeSlide(1, { revealControls: false });
+    if (event.key === " ") togglePlayback(false);
+    if (event.key.toLowerCase() === "f" && !event.repeat) toggleFullscreen(false);
   });
 
   document.addEventListener("wheel", (event) => {
     if (!state.ready || helpDialog.open || libraryDialog.open) return;
     event.preventDefault();
-    showHud();
-    const now = performance.now();
-    if (now - state.lastWheelAt < WHEEL_COOLDOWN_MS || event.deltaY === 0) return;
-    state.lastWheelAt = now;
-    changeSlide(event.deltaY > 0 ? 1 : -1);
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+    state.wheelDeltaY += event.deltaY * scale;
+    window.clearTimeout(state.wheelTimerId);
+    state.wheelTimerId = window.setTimeout(() => {
+      state.wheelTimerId = 0;
+      const deltaY = state.wheelDeltaY;
+      state.wheelDeltaY = 0;
+      const now = performance.now();
+      if (Math.abs(deltaY) < WHEEL_DELTA_THRESHOLD || now - state.lastWheelAt < WHEEL_COOLDOWN_MS) return;
+      state.lastWheelAt = now;
+      changeSlide(deltaY > 0 ? 1 : -1, { revealControls: false, wheel: true });
+    }, WHEEL_DEBOUNCE_MS);
   }, { passive: false });
 
   document.addEventListener("pointermove", showHud, { passive: true });
@@ -435,6 +456,7 @@
   window.addEventListener("beforeunload", () => {
     window.cancelAnimationFrame(state.animationFrame);
     clearPlaybackTimer();
+    window.clearTimeout(state.wheelTimerId);
     state.images.forEach((image) => {
       if (image.owned) URL.revokeObjectURL(image.url);
     });
