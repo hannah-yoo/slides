@@ -5,6 +5,18 @@
   const HUD_IDLE_MS = 3_000;
   const ACCEPTED_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
   const ACCEPTED_EXTENSIONS = /\.(jpe?g|png|webp)$/i;
+  const BUNDLED_ASSET_PATHS = [
+    "asset/issue 1/1권호_1.webp",
+    "asset/issue 1/1권호_2.webp",
+    "asset/issue 1/1권호_3.webp",
+    "asset/issue 1/1권호_4.webp",
+    "asset/issue 1/1권호_5.webp",
+    "asset/issue 2/2권호_1.webp",
+    "asset/issue 2/2권호_2.webp",
+    "asset/issue 2/2권호_3.webp",
+    "asset/issue 2/2권호_4.webp",
+    "asset/issue 2/2권호_5.webp",
+  ];
 
   const app = document.querySelector("#app");
   const slides = document.querySelector("#slides");
@@ -241,6 +253,14 @@
     filePicker.click();
   }
 
+  function loadBundledAssets() {
+    replaceImages(BUNDLED_ASSET_PATHS.map((path) => ({
+      name: path.slice(path.lastIndexOf("/") + 1),
+      url: new URL(path, document.baseURI).href,
+      owned: false,
+    })));
+  }
+
   function replaceImages(images) {
     state.generation += 1;
     const generation = state.generation;
@@ -348,6 +368,8 @@
   }
 
   document.querySelector("#chooseImages").addEventListener("click", openFilePicker);
+  document.querySelector("#playBundled").addEventListener("click", loadBundledAssets);
+  document.querySelector("#playBundledButton").addEventListener("click", loadBundledAssets);
   document.querySelector("#uploadButton").addEventListener("click", openFilePicker);
   document.querySelector("#previousButton").addEventListener("click", () => changeSlide(-1));
   document.querySelector("#nextButton").addEventListener("click", () => changeSlide(1));

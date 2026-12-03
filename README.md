@@ -4,9 +4,9 @@ A lightweight slideshow for a portrait-oriented TV display. It uses only HTML, C
 
 ## Run it on macOS
 
-1. Keep `index.html`, `styles.css`, and `app.js` in the same folder.
+1. Keep `index.html`, `styles.css`, `app.js`, and the lowercase `asset/` folder together.
 2. Open `index.html` in Safari or Chrome.
-3. Choose multiple JPG, PNG, or WebP pages. They appear in the order selected in the file picker.
+3. Choose **Play included assets** to play the images in `asset/`, or select multiple JPG, PNG, or WebP pages. Uploaded images appear in the order selected in the file picker.
 4. Press **F** or use the fullscreen button, then move the browser window to the TV if needed.
 5. To replace the set, move the mouse to reveal the controls and choose **Change images**.
 
@@ -23,7 +23,7 @@ Images are held in browser memory for the current page session only. Reloading o
 | Scroll down / up | Next / previous page |
 | On-screen arrows and pause button | Previous / next / pause |
 
-Pages advance every 10 seconds. A manual page change restarts the 10-second timer and resumes autoplay. Rapid inputs are queued and animated one at a time; the slideshow wraps at either end. Controls fade away after a short idle period. The page counter and timer progress are shown with the controls.
+Pages advance every 10 seconds. A manual page change restarts the 10-second timer and resumes autoplay. Rapid inputs are queued and animated one at a time; the slideshow wraps at either end. Controls and the mouse cursor hide after a short idle period. The page counter and timer progress are shown with the controls.
 
 For the portrait TV, configure the Mac display orientation in macOS System Settings, connect the TV, open the app on that display, and enter fullscreen. The app uses the actual browser viewport and fits each page without cropping or stretching.
 
@@ -84,12 +84,13 @@ The manifest and all listed images must be publicly readable over HTTPS; the man
 
 ## Test the features
 
-1. **Upload and fit:** select several portrait pages, plus a landscape page. Confirm the full page is visible, centered, and not stretched on the portrait display.
-2. **Automatic playback:** wait for a page to advance after 10 seconds. The counter and progress bar appear when controls are revealed.
-3. **Manual navigation and looping:** use Left/Right Arrow, the on-screen arrows, and mouse wheel up/down. Test previous from the first page and next from the last page.
-4. **Timer reset and pause:** manually change a page, then verify the next automatic change occurs about 10 seconds later. Press Space to pause, wait more than 10 seconds, and verify the slide does not move; press Space again to resume.
-5. **Rapid input:** press an arrow repeatedly during a transition. Pages should move in sequence without overlapping transitions.
-6. **Fullscreen and idle controls:** press F twice to enter and exit fullscreen. Move the pointer, then leave it still; the controls should fade away.
-7. **Wheel cooldown:** keep scrolling in one direction. The app should accept at most one wheel navigation per cooldown window rather than skipping on every wheel event.
-8. **Rotary knob (optional):** enable the Karabiner rule above and verify clockwise/counterclockwise turns navigate in the intended directions.
-9. **Online library (optional):** host a public manifest and images over HTTPS and load its manifest URL. Then disconnect Wi-Fi, use **Change images** to load local files, and verify offline playback still works.
+1. **Bundled images:** choose **Play included assets** and confirm the ten pages in `asset/` load and advance.
+2. **Upload and fit:** select several portrait pages, plus a landscape page. Confirm the full page is visible, centered, and not stretched on the portrait display.
+3. **Automatic playback:** wait for a page to advance after 10 seconds. The counter and progress bar appear when controls are revealed.
+4. **Manual navigation and looping:** use Left/Right Arrow, the on-screen arrows, and mouse wheel up/down. Test previous from the first page and next from the last page.
+5. **Timer reset and pause:** manually change a page, then verify the next automatic change occurs about 10 seconds later. Press Space to pause, wait more than 10 seconds, and verify the slide does not move; press Space again to resume.
+6. **Rapid input:** press an arrow repeatedly during a transition. Pages should move in sequence without overlapping transitions.
+7. **Fullscreen and idle controls:** press F twice to enter and exit fullscreen. Move the pointer, then leave it still; the cursor and controls should disappear.
+8. **Wheel cooldown:** keep scrolling in one direction. The app should accept at most one wheel navigation per cooldown window rather than skipping on every wheel event.
+9. **Rotary knob (optional):** enable the Karabiner rule above and verify clockwise/counterclockwise turns navigate in the intended directions.
+10. **Online library (optional):** host a public manifest and images over HTTPS and load its manifest URL. Then disconnect Wi-Fi, use **Change images** to load local files, and verify offline playback still works.

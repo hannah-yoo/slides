@@ -79,6 +79,11 @@ body {
   display: none;
 }
 
+.app.has-slides:not(.hud-visible),
+.app.has-slides:not(.hud-visible) * {
+  cursor: none;
+}
+
 .empty-content {
   width: min(100%, 430px);
 }
