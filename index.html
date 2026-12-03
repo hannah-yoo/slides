@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <title>Editorial Slideshow</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app" id="app">
+      <section class="stage" id="stage" aria-label="Slideshow">
+        <div class="slides" id="slides"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-content">
+            <p class="eyebrow">EDITORIAL DISPLAY</p>
+            <h1>Your pages,<br>in rotation.</h1>
+            <p class="intro">Choose image files to start a full-screen portrait slideshow.</p>
+            <div class="empty-actions">
+              <button class="button button-primary" id="chooseImages" type="button">Choose images</button>
+              <button class="button button-secondary" id="loadLibrary" type="button">Load online library</button>
+            </div>
+            <p class="empty-hint">JPG, PNG, and WebP · Stored only in this browser session</p>
+          </div>
+        </div>
+
+        <div class="hud" id="hud" aria-hidden="true">
+          <header class="toolbar">
+            <div class="brand">EDITORIAL <span>SLIDESHOW</span></div>
+            <div class="toolbar-actions">
+              <button class="icon-button" id="previousButton" type="button" aria-label="Previous slide" title="Previous slide (←)">←</button>
+              <button class="icon-button" id="playButton" type="button" aria-label="Pause slideshow" title="Pause or resume (Space)">Ⅱ</button>
+              <button class="icon-button" id="nextButton" type="button" aria-label="Next slide" title="Next slide (→)">→</button>
+              <button class="text-button" id="uploadButton" type="button">Change images</button>
+              <button class="icon-button" id="libraryButton" type="button" aria-label="Load online library" title="Load online library">↥</button>
+              <button class="icon-button" id="helpButton" type="button" aria-label="Controls and setup" title="Controls and setup">?</button>
+              <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button>
+            </div>
+          </header>
+          <footer class="status-bar">
+            <span class="counter" id="counter" aria-live="polite">0 / 0</span>
+            <div class="progress-track" role="progressbar" aria-label="Time until next slide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="progress-fill" id="progressFill"></span>
+            </div>
+            <span class="playback-label" id="playbackLabel">AUTOPLAY · 10 SEC</span>
+          </footer>
+        </div>
+      </section>
+
+      <input id="filePicker" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <dialog class="help-dialog" id="helpDialog">
+        <form method="dialog">
+          <button class="icon-button close-button" aria-label="Close help">×</button>
+        </form>
+        <p class="eyebrow">QUICK GUIDE</p>
+        <h2>Move through the pages</h2>
+        <ul class="shortcut-list">
+          <li><kbd>←</kbd><kbd>→</kbd><span>Previous / next page</span></li>
+          <li><kbd>Space</kbd><span>Pause / resume autoplay</span></li>
+          <li><kbd>F</kbd><span>Toggle fullscreen</span></li>
+          <li><kbd>Wheel</kbd><span>Scroll to change pages</span></li>
+        </ul>
+        <p class="help-note">Each page stays on screen for 10 seconds. Manual page changes restart the timer and resume autoplay.</p>
+        <h3>Using a rotary knob</h3>
+        <p class="help-note">If your knob sends macOS Volume Up / Down, use Karabiner-Elements to map those keys to Right / Left Arrow. See the README for a ready-to-use rule. The slideshow also works without a remapper.</p>
+        <button class="button button-primary dialog-done" type="submit">Done</button>
+      </dialog>
+
+      <dialog class="help-dialog library-dialog" id="libraryDialog">
+        <form method="dialog">
+          <button class="icon-button close-button" aria-label="Close online library">×</button>
+        </form>
+        <p class="eyebrow">REMOTE SOURCE</p>
+        <h2>Load an online library</h2>
+        <p class="help-note">Paste the HTTPS URL of a public JSON manifest. The manifest and its image URLs must be publicly readable.</p>
+        <label class="url-label" for="manifestUrl">Manifest URL</label>
+        <input class="url-input" id="manifestUrl" type="url" placeholder="https://example.com/manifest.json" autocomplete="url" required>
+        <button class="button button-primary dialog-done" id="fetchLibrary" type="button">Load library</button>
+      </dialog>
+    </main>
+  </body>
+</html>
