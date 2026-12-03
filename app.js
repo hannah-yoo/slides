@@ -256,7 +256,7 @@
   function loadBundledAssets() {
     replaceImages(BUNDLED_ASSET_PATHS.map((path) => ({
       name: path.slice(path.lastIndexOf("/") + 1),
-      url: new URL(path, document.baseURI).href,
+      url: new URL(path.normalize("NFC"), document.baseURI).href,
       owned: false,
     })));
   }
