@@ -424,6 +424,18 @@
         || (target.tagName === "INPUT" && target.getAttribute("type") !== "file"));
     if (isTextEntry) return;
 
+    const mediaKeys = [event.key, event.code];
+    if (event.keyCode === 0xae || mediaKeys.some((key) => ["AudioVolumeDown", "VolumeDown"].includes(key))) {
+      event.preventDefault();
+      changeSlide(-1, { revealControls: false });
+      return;
+    }
+    if (event.keyCode === 0xaf || mediaKeys.some((key) => ["AudioVolumeUp", "VolumeUp"].includes(key))) {
+      event.preventDefault();
+      changeSlide(1, { revealControls: false });
+      return;
+    }
+
     if (["ArrowLeft", "ArrowRight", " "].includes(event.key)) {
       event.preventDefault();
     }

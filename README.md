@@ -21,15 +21,16 @@ Images are held in browser memory for the current page session only. Reloading o
 | Space | Pause or resume |
 | F | Enter or exit fullscreen |
 | Scroll down / up | Next / previous page |
+| Volume Up / Down media key | Next / previous page, if browser receives it |
 | On-screen arrows and pause button | Previous / next / pause |
 
 Pages advance every 10 seconds. A manual page change restarts the 10-second timer and resumes autoplay. Rapid inputs are queued and animated one at a time; the slideshow wraps at either end. Arrow keys and scrolling do not reveal the controls; moving the mouse does. Controls and the mouse cursor hide after a short idle period. Wheel gestures are debounced and use a slightly springy slide transition. The page counter and timer progress are shown with the controls.
 
 For the portrait TV, configure the Mac display orientation in macOS System Settings, connect the TV, open the app on that display, and enter fullscreen. The app uses the actual browser viewport, fits each page without cropping or stretching, and uses a white background behind the pages.
 
-### Optional rotary knob remapping
+### Rotary knob
 
-The app listens for ordinary Left and Right Arrow keys and mouse-wheel input; it does not depend on receiving media-key events. If the knob currently changes macOS volume, Karabiner-Elements can remap Volume Up and Volume Down to the arrow keys:
+The app maps Volume Up to next page and Volume Down to previous page when the browser receives standard `AudioVolumeUp` / `AudioVolumeDown` key events. macOS or the browser may intercept these media keys before the page receives them, so direct handling is not guaranteed. If the knob changes system volume instead of changing slides, use Karabiner-Elements to remap Volume Up and Volume Down to Right and Left Arrow:
 
 1. Install Karabiner-Elements from [karabiner-elements.pqrs.org](https://karabiner-elements.pqrs.org/).
 2. Save the JSON below as `volume-to-slideshow-arrows.json` in `~/.config/karabiner/assets/complex_modifications/`.
@@ -92,5 +93,5 @@ The manifest and all listed images must be publicly readable over HTTPS; the man
 6. **Rapid input:** press an arrow repeatedly during a transition. Pages should move in sequence without overlapping transitions.
 7. **Fullscreen and idle controls:** press F twice to enter and exit fullscreen. Move the pointer, then leave it still; the cursor and controls should disappear.
 8. **Wheel cooldown:** keep scrolling in one direction. The app should accept at most one wheel navigation per cooldown window rather than skipping on every wheel event.
-9. **Rotary knob (optional):** enable the Karabiner rule above and verify clockwise/counterclockwise turns navigate in the intended directions.
+9. **Rotary knob:** test Volume Up / Down. If those events change system volume or do nothing, enable the Karabiner rule above and test again.
 10. **Online library (optional):** host a public manifest and images over HTTPS and load its manifest URL. Then disconnect Wi-Fi, use **Change images** to load local files, and verify offline playback still works.
