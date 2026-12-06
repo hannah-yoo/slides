@@ -85,7 +85,7 @@ The manifest and all listed images must be publicly readable over HTTPS; the man
 
 ## Test the features
 
-1. **Bundled images:** choose **Play included assets** and confirm the ten pages in `asset/` load and advance.
+1. **Bundled images:** choose **Play included assets** and confirm all 15 pages in `asset/` load and advance.
 2. **Upload and fit:** select several portrait pages, plus a landscape page. Confirm the full page is visible, centered, and not stretched on the portrait display.
 3. **Automatic playback:** wait for a page to advance after 10 seconds. The counter and progress bar appear when controls are revealed.
 4. **Manual navigation and looping:** use Left/Right Arrow, the on-screen arrows, and mouse wheel up/down. Test previous from the first page and next from the last page.

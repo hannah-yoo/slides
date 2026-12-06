@@ -18,6 +18,11 @@
     "asset/issue 2/2권호_3.webp",
     "asset/issue 2/2권호_4.webp",
     "asset/issue 2/2권호_5.webp",
+    "asset/issue 3/3권호_1.webp",
+    "asset/issue 3/3권호_2.webp",
+    "asset/issue 3/3권호_3.webp",
+    "asset/issue 3/3권호_4.webp",
+    "asset/issue 3/3권호_5.webp",
   ];
 
   const app = document.querySelector("#app");
