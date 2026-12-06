@@ -106,9 +106,8 @@
     state.timerId = window.setTimeout(() => {
       state.timerId = 0;
       state.remainingMs = DURATION_MS;
-      state.queue.push({ direction: 1, wheel: false });
+      enqueueSlide(1, false);
       startPlaybackTimer(DURATION_MS);
-      processQueue();
     }, delay);
   }
 
@@ -233,15 +232,24 @@
     }
   }
 
+  function enqueueSlide(direction, wheel) {
+    const slide = { direction, wheel };
+    if (state.transitioning) {
+      state.queue.splice(0, state.queue.length, slide);
+    } else {
+      state.queue.push(slide);
+    }
+    processQueue();
+  }
+
   function changeSlide(direction, { revealControls = true, wheel = false } = {}) {
     if (!state.ready) return;
     if (revealControls) showHud();
     state.playing = true;
     resetPlaybackTimer();
     updatePlaybackControls();
-    state.queue.push({ direction, wheel });
+    enqueueSlide(direction, wheel);
     startPlaybackTimer(DURATION_MS);
-    processQueue();
   }
 
   function togglePlayback(revealControls = true) {
