@@ -24,7 +24,7 @@ Images are held in browser memory for the current page session only. Reloading o
 | Volume Up / Down media key | Next / previous page, if browser receives it |
 | On-screen arrows and pause button | Previous / next / pause |
 
-Pages advance every 10 seconds. A manual page change restarts the 10-second timer and resumes autoplay. Inputs during a transition keep only the latest pending direction, preventing rapid knob turns from building a long playback queue. The slideshow wraps at either end. Arrow keys and scrolling do not reveal the controls; moving the mouse does. Controls and the mouse cursor hide after a short idle period. Wheel gestures are debounced and use a slightly springy slide transition. The page counter and timer progress are shown with the controls.
+Pages advance every 5 seconds. A manual page change restarts the 5-second timer and resumes autoplay. Inputs during a transition keep only the latest pending direction, preventing rapid knob turns from building a long playback queue. The slideshow wraps at either end. Arrow keys and scrolling do not reveal the controls; moving the mouse does. Controls and the mouse cursor hide after a short idle period. Wheel gestures are debounced and use a slightly springy slide transition. The page counter and timer progress are shown with the controls.
 
 For the portrait TV, configure the Mac display orientation in macOS System Settings, connect the TV, open the app on that display, and enter fullscreen. The app uses the actual browser viewport, fits each page without cropping or stretching, and uses a white background behind the pages.
 
@@ -87,9 +87,9 @@ The manifest and all listed images must be publicly readable over HTTPS; the man
 
 1. **Bundled images:** choose **Play included assets** and confirm all 15 pages in `asset/` load and advance.
 2. **Upload and fit:** select several portrait pages, plus a landscape page. Confirm the full page is visible, centered, and not stretched on the portrait display.
-3. **Automatic playback:** wait for a page to advance after 10 seconds. The counter and progress bar appear when controls are revealed.
+3. **Automatic playback:** wait for a page to advance after 5 seconds. The counter and progress bar appear when controls are revealed.
 4. **Manual navigation and looping:** use Left/Right Arrow, the on-screen arrows, and mouse wheel up/down. Test previous from the first page and next from the last page.
-5. **Timer reset and pause:** manually change a page, then verify the next automatic change occurs about 10 seconds later. Press Space to pause, wait more than 10 seconds, and verify the slide does not move; press Space again to resume.
+5. **Timer reset and pause:** manually change a page, then verify the next automatic change occurs about 5 seconds later. Press Space to pause, wait more than 5 seconds, and verify the slide does not move; press Space again to resume.
 6. **Rapid input:** press or hold an arrow during a transition, then stop. The current slide finishes, with at most one pending slide change; navigation must not keep running through a backlog.
 7. **Fullscreen and idle controls:** press F twice to enter and exit fullscreen. Move the pointer, then leave it still; the cursor and controls should disappear.
 8. **Wheel cooldown:** keep scrolling in one direction. The app should accept at most one wheel navigation per cooldown window rather than skipping on every wheel event.

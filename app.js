@@ -1,5 +1,5 @@
 (() => {
-  const DURATION_MS = 10_000;
+  const DURATION_MS = 5_000;
   const TRANSITION_FALLBACK_MS = 1_000;
   const WHEEL_COOLDOWN_MS = 850;
   const WHEEL_DEBOUNCE_MS = 180;
@@ -94,7 +94,7 @@
     playButton.textContent = state.playing ? "Ⅱ" : "▶";
     playButton.setAttribute("aria-label", state.playing ? "Pause slideshow" : "Resume slideshow");
     playButton.title = state.playing ? "Pause or resume (Space)" : "Resume slideshow (Space)";
-    playbackLabel.textContent = state.playing ? "AUTOPLAY · 10 SEC" : "PAUSED";
+    playbackLabel.textContent = state.playing ? "AUTOPLAY · 5 SEC" : "PAUSED";
   }
 
   function clearPlaybackTimer() {
